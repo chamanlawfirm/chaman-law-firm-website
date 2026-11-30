@@ -16,8 +16,6 @@ const consolidatedBlogSlugs = new Set([
 ]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date("2026-08-14T00:00:00.000Z");
-  const officePageLastModified = new Date("2026-11-02T00:00:00.000Z");
   const staticRoutes = [
     "",
     "/about",
@@ -54,52 +52,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const serviceRoutes = getAllServicePages().map(({ area, service }) => ({
     url: `${siteConfig.url}/practice-areas/${area.slug}/${service.slug}`,
-    lastModified,
-    changeFrequency: "weekly" as const,
-    priority: 0.82
   }));
   const articleRoutes = blogSlugs.filter(({ slug }) => !consolidatedBlogSlugs.has(slug)).map(({ slug }) => ({
     url: `${siteConfig.url}/resources/blog/${slug}`,
-    lastModified,
-    changeFrequency: "weekly" as const,
-    priority: 0.78
   }));
   const publishingRoutes = publishedGroups.flatMap((items) =>
     items.filter((item) => !item.seo?.noIndex).map((item) => ({
       url: `${siteConfig.url}${item.hubPath}/${item.slug}`,
       lastModified: new Date(item.updatedAt),
-      changeFrequency: "weekly" as const,
-      priority: 0.76
     }))
   );
 
   return [
     ...staticRoutes.map((route) => ({
       url: `${siteConfig.url}${route}`,
-      lastModified: route === "/lawyer-in-ikeja" || route === "/law-firm-in-arepo" || route === "/offices/abuja-wuse-zone-1" || route === "/offices/magodo-gra" || route === "/offices/lekki" ? officePageLastModified : lastModified,
-      changeFrequency: "weekly" as const,
-      priority: route === "" ? 1 : 0.8
     })),
     ...lawyers.map(({ slug }) => ({
       url: `${siteConfig.url}/lawyers/${slug}`
     })),
     ...practiceAreas.map((area) => ({
       url: `${siteConfig.url}/practice-areas/${area.slug}`,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: 0.9
     })),
     ...adCampaigns.map((campaign) => ({
       url: `${siteConfig.url}/${campaign.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.92
     })),
     ...propertyLocations.map((item) => ({
       url: `${siteConfig.url}/property-lawyers/${item.slug}`,
-      lastModified: new Date("2026-11-22T00:00:00.000Z"),
-      changeFrequency: "monthly" as const,
-      priority: 0.84
     })),
     ...serviceRoutes,
     ...articleRoutes,

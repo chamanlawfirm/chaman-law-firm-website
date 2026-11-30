@@ -33,15 +33,15 @@ function linkedBlock(key: string, before: string, label: string, href: string, a
   };
 }
 
+const cacOfficialSearchLink = linkedBlock(
+  "cac-official-search-link",
+  "Use the ",
+  "official CAC Public Search portal",
+  "https://icrp.cac.gov.ng/public-search/",
+  ". Search by registered entity name, RC or registration number, or availability code (AV code)."
+);
+
 const cacPublicSearchExpansion: Array<Record<string, unknown>> = [
-  block("cac-official-search-heading", "h2", "Official CAC public search link and what it covers"),
-  linkedBlock(
-    "cac-official-search-link",
-    "Use the ",
-    "official CAC Public Search portal",
-    "https://icrp.cac.gov.ng/public-search/",
-    ". It allows a preliminary search for registered companies, business names, incorporated trustees and other entities using an entity name, RC or registration number, or an availability code (AV code)."
-  ),
   block(
     "cac-official-warning",
     "normal",
@@ -168,11 +168,11 @@ export function enhanceBlogPost(post: BlogPost): BlogPost {
     excerpt: "Use the official CAC public search to verify a Nigerian company or business, interpret the result, check beneficial ownership, identify red flags, and know when enhanced legal due diligence is required.",
     updatedAt: "2026-10-25T00:00:00.000Z",
     readingTime: "7 min read",
-    body: [...post.body, ...cacPublicSearchExpansion],
+    body: [cacOfficialSearchLink, ...post.body, ...cacPublicSearchExpansion],
     seo: {
       ...post.seo,
-      title: "CAC Public Search Nigeria: Verify a Company (2026)",
-      description: "Use CAC public search in Nigeria to verify a company, check an RC number, review beneficial ownership and identify when full due diligence is required.",
+      title: "CAC Public Search Nigeria: Check a Company by Name or RC Number",
+      description: "Follow this independent guide to the official CAC Public Search. Check a Nigerian company by name or RC number and learn how to interpret the result.",
       keywords: Array.from(new Set([
         ...(post.seo?.keywords || []),
         "CAC public search",

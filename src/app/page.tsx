@@ -29,7 +29,7 @@ import {
 } from "@/lib/legal-cms";
 import { siteConfig } from "@/lib/constants";
 import { createMetadata } from "@/lib/seo";
-import { breadcrumbSchema, faqSchema, legalServiceSchema, organizationSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, legalServiceSchema } from "@/lib/schema";
 import { globalFaqs } from "@/data/site-content";
 
 export const metadata: Metadata = createMetadata({
@@ -56,7 +56,6 @@ export default async function HomePage() {
     <main>
       <JsonLd
         data={[
-          organizationSchema(),
           legalServiceSchema(),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
           faqSchema(globalFaqs)
@@ -155,7 +154,7 @@ export default async function HomePage() {
       <section className="bg-lightGray py-16 text-ink">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-royalGold">Signature Expertise</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-darkGold">Signature Expertise</p>
             <h2 className="mt-3 font-heading text-4xl font-semibold leading-tight">{home.signatureExpertise.title}</h2>
             <p className="mt-5 text-base leading-8 text-ink/72">{home.signatureExpertise.copy}</p>
             <Link href="/property-lawyers-nigeria" className="mt-5 inline-flex items-center gap-2 font-bold text-ink underline decoration-royalGold underline-offset-4">Find a property lawyer by location <ArrowRight size={17}/></Link>
@@ -303,7 +302,7 @@ export default async function HomePage() {
               <div className="mt-5 space-y-4">
                 {media.slice(0, 3).map((item) => (
                   <Link key={item.slug} href="/media" className="block rounded-md border border-ink/10 p-4 transition hover:border-royalGold/55">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-royalGold">{item.type}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-darkGold">{item.type}</p>
                     <p className="mt-2 font-semibold text-ink">{item.title}</p>
                     <p className="mt-2 text-sm leading-6 text-ink/65">{item.description}</p>
                   </Link>
@@ -347,7 +346,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-royalGold">Our Nigerian offices</p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-darkGold">Our Nigerian offices</p>
               <h2 id="lagos-law-firm-office-heading" className="mt-3 font-heading text-3xl font-semibold leading-tight sm:text-4xl">Law firm in Lagos, with an office in Ogun State</h2>
               <p className="mt-5 text-base leading-8 text-ink/75">Chaman Law Firm advises clients from its Ikeja office in Lagos and its Arepo office in Ogun State. Whether you need guidance on a property purchase, a commercial agreement, a dispute or an estate matter, our team can explain the legal steps appropriate to your circumstances.</p>
               <p className="mt-4 text-sm leading-7 text-ink/70">Our Lagos office is at 115 Obafemi Awolowo Way, Allen Junction, Ikeja. Our Ogun State office is at 5 Olalekan Ogunjobi Street, Havana Estate, Arepo. Please arrange an appointment before visiting.</p>
@@ -372,12 +371,12 @@ export default async function HomePage() {
       <section className="bg-lightGray py-14 text-ink">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-royalGold">Newsletter</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-darkGold">Newsletter</p>
             <h2 className="mt-2 font-heading text-3xl font-semibold">Legal insights for property, business, disputes, probate and diaspora clients</h2>
           </div>
           <Link
             href="/resources"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-bold text-ink transition hover:border-royalGold hover:text-royalGold"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-bold text-ink transition hover:border-darkGold hover:text-darkGold"
           >
             Browse Resources <ArrowRight size={17} />
           </Link>

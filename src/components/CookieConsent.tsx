@@ -68,10 +68,29 @@ export function CookieConsent({ gaMeasurementId }: { gaMeasurementId?: string })
 
     window.gtag("event", "page_view", {
       page_path: pathname,
-      page_location: window.location.href,
+      page_location: new URL(pathname, window.location.origin).href,
       page_title: document.title
     });
   }, [pathname, shouldLoadAnalytics]);
+
+  useEffect(() => {
+    if (!shouldLoadAnalytics) return;
+
+    function trackContactClick(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      const url = new URL(link.href);
+      if (url.protocol === "tel:") {
+        window.gtag?.("event", "contact_click", { contact_method: "phone" });
+      } else if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") {
+        window.gtag?.("event", "contact_click", { contact_method: "whatsapp" });
+      }
+    }
+
+    document.addEventListener("click", trackContactClick);
+    return () => document.removeEventListener("click", trackContactClick);
+  }, [shouldLoadAnalytics]);
 
   return (
     <>

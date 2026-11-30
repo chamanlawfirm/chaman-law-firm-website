@@ -12,6 +12,7 @@ const config: Config = {
         luxuryBlack: "#0B0B0B",
         charcoal: "#191919",
         royalGold: "#C8A54B",
+        darkGold: "#775C1A",
         champagne: "#E8D6A0",
         ivory: "#FFFFFF",
         lightGray: "#F5F5F2",

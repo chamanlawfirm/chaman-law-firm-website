@@ -12,7 +12,7 @@ export function SectionHeader({ eyebrow, title, description, align = "left", ton
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? (
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-royalGold">{eyebrow}</p>
+        <p className={cn("text-xs font-bold uppercase tracking-[0.28em]", tone === "light" ? "text-darkGold" : "text-royalGold")}>{eyebrow}</p>
       ) : null}
       <h2 className={cn("mt-3 font-heading text-3xl font-bold leading-tight sm:text-4xl", tone === "light" ? "text-ink" : "text-ivory")}>
         {title}
