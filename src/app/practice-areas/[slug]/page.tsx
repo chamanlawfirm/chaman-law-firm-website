@@ -146,7 +146,7 @@ export default async function PracticeAreaPage({ params }: PracticeAreaPageProps
       <section className="bg-lightGray py-16 text-ink">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-royalGold">Who We Help</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-darkGold">Who We Help</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold">Clients this service is designed for</h2>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {area.whoWeHelp.map((client) => (
@@ -158,7 +158,7 @@ export default async function PracticeAreaPage({ params }: PracticeAreaPageProps
             </div>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-royalGold">Common Issues</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-darkGold">Common Issues</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold">Risks and problems clients often need to solve</h2>
             <div className="mt-8 space-y-4">
               {area.commonIssues.map((issue) => (

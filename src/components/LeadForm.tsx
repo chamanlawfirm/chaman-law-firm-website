@@ -37,6 +37,8 @@ export function LeadForm({ source, title = "Send an Inquiry", submitLabel = "Sub
         return;
       }
 
+      window.gtag?.("event", "generate_lead", { lead_source: thankYouTypeForSource(source) });
+
       form.reset();
       setStatus("sent");
       setStatusMessage(

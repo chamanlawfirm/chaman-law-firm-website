@@ -49,7 +49,6 @@ export default async function LegalBlogPage({ searchParams }: PageProps) {
         eyebrow="Legal Blog"
         title="Practical legal insight for safer decisions"
         description="Explore legal articles on property, business, disputes, estates, documentation, immigration, family law and diaspora client needs."
-        image="/images/firm/firm-team.jpg"
         cta={{ label: "Book Consultation", href: "/consultation" }}
       />
 
@@ -64,7 +63,7 @@ export default async function LegalBlogPage({ searchParams }: PageProps) {
               />
               {result.posts.length ? (
                 <div className="mt-10 grid gap-6 md:grid-cols-2">
-                  {result.posts.map((post, index) => <BlogCard key={post.slug} post={post} priority={index < 2} />)}
+                  {result.posts.map((post) => <BlogCard key={post.slug} post={post} />)}
                 </div>
               ) : (
                 <div className="mt-10 rounded-lg border border-royalGold/18 bg-charcoal p-8 text-sm leading-7 text-ivory/68">

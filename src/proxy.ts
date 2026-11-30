@@ -12,6 +12,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  if (pathname.length > 1 && pathname.endsWith("/") && ["GET", "HEAD"].includes(request.method)) {
+    const target = request.nextUrl.clone();
+    target.pathname = pathname.replace(/\/+$/, "") || "/";
+    return NextResponse.redirect(target, 308);
+  }
+
   const parts = pathname.split("/").filter(Boolean);
   if (parts.length !== 1) return NextResponse.next();
 
@@ -38,5 +44,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/:slug"]
+  matcher: ["/((?!_next/|api/|studio(?:/|$)).*)"]
 };

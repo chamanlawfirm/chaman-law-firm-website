@@ -5,10 +5,13 @@ import type { PracticeArea } from "@/data/practice-areas";
 import type { PublishedContent } from "@/lib/publishing";
 import { resolveCanonicalUrl } from "@/lib/seo";
 
+const organizationId = `${siteConfig.url}/#firm`;
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": ["LegalService", "LocalBusiness", "Organization"],
+    "@type": ["LegalService", "Organization"],
+    "@id": organizationId,
     name: siteConfig.name,
     legalName: "Chaman Law Firm",
     url: siteConfig.url,
@@ -72,15 +75,11 @@ export function organizationSchema() {
 export function legalServiceSchema(area?: PracticeArea) {
   return {
     "@context": "https://schema.org",
-    "@type": "LegalService",
+    "@type": "Service",
     name: area ? `${area.title} - ${siteConfig.name}` : siteConfig.name,
     url: area ? `${siteConfig.url}/practice-areas/${area.slug}` : siteConfig.url,
     description: area?.summary || siteConfig.description,
-    provider: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url
-    },
+    provider: { "@id": organizationId },
     serviceType: area?.title || "Full-service legal services",
     areaServed: ["Nigeria", "Lagos", "Ogun", "Diaspora Nigerians"],
     telephone: siteConfig.phones[0],

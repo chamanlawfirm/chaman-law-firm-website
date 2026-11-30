@@ -25,7 +25,7 @@ export function HoneypotField() {
 }
 
 export function ConsentField({ purpose }: ConsentFieldProps) {
-  const descriptionId = useId();
+  const consentId = useId();
 
   return (
     <div className="flex items-start gap-3 text-sm leading-6 text-ivory/72">
@@ -34,11 +34,11 @@ export function ConsentField({ purpose }: ConsentFieldProps) {
         type="checkbox"
         name="consent"
         value="true"
-        aria-describedby={descriptionId}
+        id={consentId}
         className="mt-1 h-4 w-4 shrink-0 accent-royalGold"
       />
-      <p id={descriptionId}>
-        {consentCopy[purpose]} See our{" "}
+      <p>
+        <label htmlFor={consentId}>{consentCopy[purpose]}</label> See our{" "}
         <Link href="/privacy-policy" className="font-semibold text-royalGold underline underline-offset-2">
           Privacy Policy
         </Link>
