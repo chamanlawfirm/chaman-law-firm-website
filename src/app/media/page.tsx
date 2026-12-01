@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock3, Mic2, Newspaper, PlayCircle } from "lucide-react";
+import { CalendarDays, Camera, Clock3, Mic2, Newspaper, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { ConsultationCTA } from "@/components/ConsultationCTA";
 import { JsonLd } from "@/components/JsonLd";
@@ -17,6 +17,7 @@ export const metadata: Metadata = createMetadata({
 });
 
 const channels = [
+  { icon: Camera, title: "Photo Gallery", text: "See our office and meet the Chaman Law Firm team in photographs.", href: "/media/photo-gallery" },
   { icon: Mic2, title: "Podcast", text: "Legal insight episodes for clients, diaspora communities, businesses and the legal public.", href: "/resources/podcasts" },
   { icon: PlayCircle, title: "Video", text: "Educational explainers on property verification, contracts, disputes, probate, notary and diaspora matters.", href: "/resources/videos" },
   { icon: Newspaper, title: "Legal News", text: "Legal and regulatory updates with professional commentary and practical implications.", href: "/resources/legal-news" },
@@ -43,7 +44,7 @@ export default async function MediaPage() {
             title="Multimedia legal authority for modern clients"
             description="Explore videos, podcasts and commentary addressing practical legal questions affecting individuals, families and businesses."
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {channels.map((channel) => {
               const Icon = channel.icon;
               return (
