@@ -66,7 +66,7 @@ export default async function LawyerPage({ params }: LawyerPageProps) {
       <section className="bg-luxuryBlack">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
           <div className="relative min-h-[520px] overflow-hidden rounded-lg border border-royalGold/16">
-            <Image src={lawyer.image} alt={lawyer.name} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover"} />
+            <Image src={lawyer.image} alt={lawyer.name} fill priority unoptimized={lawyer.serveOriginalPortrait} sizes="(min-width: 1024px) 45vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover"} />
           </div>
           <div className="flex flex-col justify-center">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-royalGold">{lawyer.position}</p>
