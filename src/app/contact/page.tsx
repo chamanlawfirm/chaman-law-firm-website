@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeader } from "@/components/SectionHeader";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { LeadForm } from "@/components/LeadForm";
-import { siteConfig } from "@/lib/constants";
+import { additionalOfficeLocations, siteConfig } from "@/lib/constants";
 import { getOfficeLocations } from "@/lib/legal-cms";
 import { createMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -74,8 +74,16 @@ export default async function ContactPage() {
                     </div>
                   ))}
                   <div className="mt-5 border-t border-royalGold/20 pt-5"><p className="text-sm font-semibold text-ivory">Lekki — Ikota Villa</p><p className="mt-2 text-sm leading-7 text-ivory/70">House 44, Road 11, Ikota Villa, Lekki, Lagos. Lawyers present; consultations by appointment.</p><Link href="/offices/lekki" className="mt-3 inline-flex text-sm font-semibold text-royalGold hover:text-champagne">Lekki office details</Link></div>
-                  <div className="mt-5 border-t border-royalGold/20 pt-5"><p className="text-sm font-semibold text-ivory">Magodo GRA Phase 2 — Lagos</p><p className="mt-2 text-sm leading-7 text-ivory/70">9 Abayomi Owulade Avenue, Magodo GRA Phase 2, Shangisha, Lagos. Physical office; visits by appointment.</p><Link href="/offices/magodo-gra" className="mt-3 inline-flex text-sm font-semibold text-royalGold hover:text-champagne">Magodo office details</Link></div>
-                  <div className="mt-5 border-t border-royalGold/20 pt-5"><p className="text-sm font-semibold text-ivory">Abuja — Wuse Zone 1 (partner-managed)</p><p className="mt-2 text-sm leading-7 text-ivory/70">71 Nouakchott Street, Zone 1, Wuse, FCT, Abuja, Nigeria. Visits by prior appointment.</p><Link href="/offices/abuja-wuse-zone-1" className="mt-3 inline-flex text-sm font-semibold text-royalGold hover:text-champagne">Abuja office details</Link></div>
+                  {additionalOfficeLocations.map((office) => (
+                    <div key={office.href} className="mt-5 border-t border-royalGold/20 pt-5">
+                      <p className="text-sm font-semibold text-ivory">{office.name}</p>
+                      <p className="mt-2 text-sm leading-7 text-ivory/70">{office.address}</p>
+                      <p className="text-sm leading-7 text-ivory/70">{office.visitNote}</p>
+                      <Link href={office.href} className="mt-3 inline-flex text-sm font-semibold text-royalGold hover:text-champagne">
+                        {office.name} details
+                      </Link>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

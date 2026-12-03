@@ -57,6 +57,21 @@ export const siteConfig = {
   ]
 };
 
+export const additionalOfficeLocations = [
+  {
+    name: "Magodo Office",
+    address: "9 Abayomi Owulade Avenue, Magodo GRA Phase 2, Shangisha, Lagos, Nigeria.",
+    href: "/offices/magodo-gra",
+    visitNote: "Visits by appointment."
+  },
+  {
+    name: "Abuja Office",
+    address: "71 Nouakchott Street, Zone 1, Wuse, FCT, Abuja, Nigeria.",
+    href: "/offices/abuja-wuse-zone-1",
+    visitNote: "Partner-managed office. Visits by prior appointment."
+  }
+];
+
 export const brandColors = {
   luxuryBlack: "#0B0B0B",
   royalGold: "#C8A54B",
