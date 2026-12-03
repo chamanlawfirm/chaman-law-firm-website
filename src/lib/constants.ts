@@ -67,7 +67,7 @@ export const additionalOfficeLocations = [
   {
     name: "Abuja Office",
     address: "71 Nouakchott Street, Zone 1, Wuse, FCT, Abuja, Nigeria.",
-    href: "/offices/abuja-wuse-zone-1",
+    href: "/offices/abuja",
     visitNote: "Partner-managed office. Visits by prior appointment."
   }
 ];

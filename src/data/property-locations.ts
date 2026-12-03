@@ -74,7 +74,7 @@ export const propertyLocations: PropertyLocation[] = [
       { question: "Can you arrange legal advice on an Abuja plot before I pay?", answer: "Yes. Provide the plot details and available title papers. We can scope the relevant FCT title investigation, document review and transaction advice." },
       { question: "Is Abuja a state for this purpose?", answer: "No. This page concerns property in the Federal Capital Territory and its applicable land-administration processes." },
       { question: "Can you review an existing allocation or transfer document?", answer: "Yes. We can review its apparent terms and consistency and identify the independent checks required before relying on it." }
-    ], office: { label: "See our Abuja office details", href: "/offices/abuja-wuse-zone-1" }, officialSource: { label: "FCT Lands / AGIS services", href: "https://agis.fcta.gov.ng/fctlands/services.html" }
+    ], office: { label: "See our Abuja office details", href: "/offices/abuja" }, officialSource: { label: "FCT Lands / AGIS services", href: "https://agis.fcta.gov.ng/fctlands/services.html" }
   },
   {
     slug: "rivers", name: "Rivers State", short: "Rivers", places: ["Port Harcourt", "Obio-Akpor", "Bonny", "Eleme"],

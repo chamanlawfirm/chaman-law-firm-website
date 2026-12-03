@@ -709,6 +709,16 @@ const nextConfig = {
     return [
       ...sprint12fLegacyRedirects,
       {
+        source: "/offices/abuja-wuse-zone-1",
+        destination: "/offices/abuja",
+        permanent: true
+      },
+      {
+        source: "/offices/abuja-wuse-zone-1/",
+        destination: "/offices/abuja",
+        permanent: true
+      },
+      {
         source: "/about-us",
         destination: "/about",
         permanent: true
