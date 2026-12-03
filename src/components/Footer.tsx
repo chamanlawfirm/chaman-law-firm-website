@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { practiceAreas } from "@/data/practice-areas";
-import { siteConfig } from "@/lib/constants";
+import { additionalOfficeLocations, siteConfig } from "@/lib/constants";
 
 const footerColumns = [
   {
@@ -69,6 +69,17 @@ export function Footer() {
                 <MapPin className="mt-1 shrink-0 text-royalGold" size={17} />
                 <span>
                   <strong className="block text-ivory">{office.name}</strong>
+                  {office.address}
+                </span>
+              </p>
+            ))}
+            {additionalOfficeLocations.map((office) => (
+              <p key={office.href} className="flex gap-3">
+                <MapPin className="mt-1 shrink-0 text-royalGold" size={17} />
+                <span>
+                  <Link href={office.href} className="block font-bold text-ivory hover:text-royalGold">
+                    {office.name}
+                  </Link>
                   {office.address}
                 </span>
               </p>
