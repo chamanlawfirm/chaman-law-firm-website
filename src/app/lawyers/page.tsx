@@ -132,7 +132,7 @@ function LawyerCard({ lawyer }: { lawyer: Lawyer }) {
   return (
     <article className="overflow-hidden rounded-lg border border-royalGold/16 bg-luxuryBlack">
       <div className="relative h-80">
-        <Image src={lawyer.image} alt={`${lawyer.name}, Esq.`} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover object-top"} />
+        <Image src={lawyer.image} alt={`${lawyer.name}, Esq.`} fill unoptimized={lawyer.serveOriginalPortrait} sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover object-top"} />
       </div>
       <div className="p-6">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-royalGold">{lawyer.position}</p>

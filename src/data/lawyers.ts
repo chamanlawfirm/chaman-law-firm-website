@@ -15,6 +15,7 @@ export type Lawyer = {
   philosophy: string;
   image: string;
   preservePortraitFraming?: boolean;
+  serveOriginalPortrait?: boolean;
   office?: { name: string; href: string };
 };
 
@@ -330,8 +331,9 @@ export const lawyers: Lawyer[] = [
     mediaFeatures: [],
     awards: [],
     philosophy: "",
-    image: "/images/lawyers/bright-uzoukwu.webp",
+    image: "/images/lawyers/bright-uzoukwu-portrait.webp",
     preservePortraitFraming: true,
+    serveOriginalPortrait: true,
     office: { name: "Abuja Office", href: "/offices/abuja" }
   }
 ];
