@@ -6,6 +6,7 @@ import { ConsultationCTA } from "@/components/ConsultationCTA";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeader } from "@/components/SectionHeader";
+import type { Lawyer } from "@/data/lawyers";
 import { getLawyers, getPracticeAreas } from "@/lib/legal-cms";
 import { attorneySchema, breadcrumbSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
@@ -20,7 +21,9 @@ export const metadata: Metadata = createMetadata({
 export default async function LawyersPage() {
   const [lawyers, practiceAreas] = await Promise.all([getLawyers(), getPracticeAreas()]);
   const managingPartner = lawyers.find((lawyer) => lawyer.slug === "charles-chukwuma-nkwoka");
-  const legalTeam = lawyers.filter((lawyer) => lawyer.slug !== "charles-chukwuma-nkwoka");
+  const otherLawyers = lawyers.filter((lawyer) => lawyer !== managingPartner);
+  const partners = otherLawyers.filter((lawyer) => /^(?:(?:senior|junior|founding|managing|resident|equity|non-equity) )*partner\b/i.test(lawyer.position));
+  const legalTeam = otherLawyers.filter((lawyer) => !partners.includes(lawyer));
 
   return (
     <main>
@@ -82,26 +85,7 @@ export default async function LawyersPage() {
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {legalTeam.map((lawyer) => (
-              <article key={lawyer.slug} className="overflow-hidden rounded-lg border border-royalGold/16 bg-luxuryBlack">
-                <div className="relative h-80">
-                  <Image src={lawyer.image} alt={`${lawyer.name}, Esq.`} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover object-top"} />
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-royalGold">{lawyer.position}</p>
-                  <h2 className="mt-3 font-heading text-2xl font-semibold text-ivory">{lawyer.name}, Esq.</h2>
-                  <p className="mt-4 text-sm leading-7 text-ivory/68">{lawyer.summary}</p>
-                  {lawyer.credentials.length > 0 && (
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {lawyer.credentials.map((credential) => (
-                        <span key={credential} className="rounded-full border border-royalGold/18 px-3 py-1 text-xs text-royalGold">{credential}</span>
-                      ))}
-                    </div>
-                  )}
-                  <Link href={`/lawyers/${lawyer.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-royalGold hover:text-champagne">
-                    View lawyer profile <ArrowRight size={16} />
-                  </Link>
-                </div>
-              </article>
+              <LawyerCard key={lawyer.slug} lawyer={lawyer} />
             ))}
           </div>
         </div>
@@ -129,7 +113,42 @@ export default async function LawyersPage() {
           </div>
         </div>
       </section>
+      {partners.length > 0 && (
+        <section id="partners" className="bg-charcoal py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader title="Partners" />
+            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {partners.map((lawyer) => <LawyerCard key={lawyer.slug} lawyer={lawyer} />)}
+            </div>
+          </div>
+        </section>
+      )}
       <ConsultationCTA source="Lawyers page" />
     </main>
+  );
+}
+
+function LawyerCard({ lawyer }: { lawyer: Lawyer }) {
+  return (
+    <article className="overflow-hidden rounded-lg border border-royalGold/16 bg-luxuryBlack">
+      <div className="relative h-80">
+        <Image src={lawyer.image} alt={`${lawyer.name}, Esq.`} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={lawyer.preservePortraitFraming ? "object-contain" : "object-cover object-top"} />
+      </div>
+      <div className="p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-royalGold">{lawyer.position}</p>
+        <h2 className="mt-3 font-heading text-2xl font-semibold text-ivory">{lawyer.name}, Esq.</h2>
+        <p className="mt-4 text-sm leading-7 text-ivory/68">{lawyer.summary}</p>
+        {lawyer.credentials.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {lawyer.credentials.map((credential) => (
+              <span key={credential} className="rounded-full border border-royalGold/18 px-3 py-1 text-xs text-royalGold">{credential}</span>
+            ))}
+          </div>
+        )}
+        <Link href={`/lawyers/${lawyer.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-royalGold hover:text-champagne">
+          View lawyer profile <ArrowRight size={16} />
+        </Link>
+      </div>
+    </article>
   );
 }

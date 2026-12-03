@@ -205,7 +205,8 @@ function normalizeLawyer(lawyer: SanityLawyer): Lawyer | null {
     awards: lawyer.awards?.length ? lawyer.awards : fallback?.awards || [],
     philosophy: lawyer.philosophy || fallback?.philosophy || "",
     image: photo || fallback?.image || "",
-    preservePortraitFraming: !photo && fallback?.preservePortraitFraming
+    preservePortraitFraming: !photo && fallback?.preservePortraitFraming,
+    office: fallback?.office
   };
 }
 

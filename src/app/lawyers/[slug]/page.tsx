@@ -197,14 +197,20 @@ export default async function LawyerPage({ params }: LawyerPageProps) {
             <div className="rounded-lg border border-royalGold/16 bg-luxuryBlack p-6">
               <MapPin className="text-royalGold" />
               <h2 className="mt-4 font-heading text-2xl font-semibold text-ivory">Offices</h2>
-              <div className="mt-4 space-y-4">
-                {officeLocations.map((office) => (
-                  <div key={office.name}>
-                    <p className="text-sm font-semibold text-ivory">{office.name}</p>
-                    <p className="mt-1 text-sm leading-7 text-ivory/66">{office.address}</p>
-                  </div>
-                ))}
-              </div>
+              {lawyer.office ? (
+                <Link href={lawyer.office.href} className="mt-4 inline-block text-sm font-semibold text-royalGold hover:text-champagne">
+                  {lawyer.office.name}
+                </Link>
+              ) : (
+                <div className="mt-4 space-y-4">
+                  {officeLocations.map((office) => (
+                    <div key={office.name}>
+                      <p className="text-sm font-semibold text-ivory">{office.name}</p>
+                      <p className="mt-1 text-sm leading-7 text-ivory/66">{office.address}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </aside>
         </div>
