@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/property-lawyers-nigeria",
     "/lawyer-in-ikeja",
     "/law-firm-in-arepo",
-    "/offices/abuja-wuse-zone-1",
+    "/offices/abuja",
     "/offices/magodo-gra",
     "/offices/lekki",
     "/privacy-policy",

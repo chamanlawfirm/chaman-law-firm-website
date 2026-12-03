@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { whatsappLink } from "@/lib/utils";
 
-const path = "/offices/abuja-wuse-zone-1";
+const path = "/offices/abuja";
 const address = "71 Nouakchott Street, Zone 1, Wuse, FCT, Abuja, Nigeria";
 const services = [
  { title:"Property transactions and title enquiries", detail:"Discuss property purchases, sale documents, ownership verification and appropriate due-diligence instructions before making a commitment.", url:"/practice-areas/property-real-estate-law" },

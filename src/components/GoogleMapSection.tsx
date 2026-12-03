@@ -46,7 +46,7 @@ export function GoogleMapSection() {
               <nav aria-label="Additional Chaman Law Firm office locations" className="mt-4 flex flex-col gap-3">
                 <Link href="/offices/lekki" className="text-sm font-bold text-royalGold hover:text-champagne">Lekki office details</Link>
                 <Link href="/offices/magodo-gra" className="text-sm font-bold text-royalGold hover:text-champagne">Magodo GRA Phase 2 office details</Link>
-                <Link href="/offices/abuja-wuse-zone-1" className="text-sm font-bold text-royalGold hover:text-champagne">Abuja Wuse Zone 1 office details</Link>
+                <Link href="/offices/abuja" className="text-sm font-bold text-royalGold hover:text-champagne">Abuja Wuse Zone 1 office details</Link>
               </nav>
             </div>
           </div>
