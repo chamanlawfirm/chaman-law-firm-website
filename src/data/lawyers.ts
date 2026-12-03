@@ -15,6 +15,7 @@ export type Lawyer = {
   philosophy: string;
   image: string;
   preservePortraitFraming?: boolean;
+  office?: { name: string; href: string };
 };
 
 export const lawyers: Lawyer[] = [
@@ -295,6 +296,43 @@ export const lawyers: Lawyer[] = [
       "Omolola approaches client matters with diligence, clear communication and a commitment to ethical practice.",
     image: "/images/lawyers/omolola-m-adeshina.png",
     preservePortraitFraming: true
+  },
+  {
+    slug: "bright-uzoukwu",
+    name: "Bright Uzoukwu",
+    position: "Partner",
+    credentials: ["LL.B", "B.L"],
+    summary:
+      "Bright Uzoukwu, Esq. is a Partner at Chaman Law Firm and manages its Abuja office. He advises businesses and individuals on corporate and commercial matters and represents clients in litigation and dispute resolution.",
+    biography: [
+      "Bright Uzoukwu, Esq. manages Chaman Law Firm’s Abuja office. He advises companies, businesses and individuals on commercial transactions, business structuring, corporate governance and regulatory compliance. His advisory work includes drafting and reviewing agreements, conducting legal due diligence and helping clients assess legal and commercial risk.",
+      "Bright represents clients before courts and tribunals in civil and commercial matters, including contractual disputes, debt recovery, enforcement of judgments and land and property disputes. He also advises on negotiation, mediation and settlement, taking into account the client’s commercial interests and the options available.",
+      "Before joining Chaman Law Firm, Bright practised at Eze, Uzoma & Co., where he worked on litigation, client representation, corporate legal services and advisory matters. He earned his LL.B from Madonna University, Okija, Anambra State, and completed his professional training at the Nigerian Law School, Abuja Campus."
+    ],
+    practiceAreas: [
+      "Corporate & Commercial Law",
+      "Litigation & Dispute Resolution",
+      "Debt Recovery",
+      "Property & Real Estate Law",
+      "ADR / Mediation"
+    ],
+    memberships: ["Nigerian Bar Association (NBA)", "Unity Bar"],
+    admissions: ["Barrister and Solicitor of the Supreme Court of Nigeria"],
+    experience: [
+      "Civil and commercial litigation before courts and tribunals",
+      "Corporate advisory, business structuring and commercial transactions",
+      "Contract drafting and review, legal due diligence and risk assessment",
+      "Corporate governance and regulatory compliance",
+      "Contractual, land and property disputes, debt recovery and judgment enforcement",
+      "Negotiation, mediation support and settlement"
+    ],
+    publications: [],
+    mediaFeatures: [],
+    awards: [],
+    philosophy: "",
+    image: "/images/lawyers/bright-uzoukwu.webp",
+    preservePortraitFraming: true,
+    office: { name: "Abuja Office", href: "/offices/abuja" }
   }
 ];
 
