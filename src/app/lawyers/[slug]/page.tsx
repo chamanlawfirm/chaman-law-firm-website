@@ -6,10 +6,27 @@ import { notFound } from "next/navigation";
 import { ConsultationCTA } from "@/components/ConsultationCTA";
 import { JsonLd } from "@/components/JsonLd";
 import { lawyers as fallbackLawyers } from "@/data/lawyers";
+import { siteConfig } from "@/lib/constants";
 import { officeLocations } from "@/data/site-content";
 import { getLawyerBySlug, getPracticeAreas } from "@/lib/legal-cms";
 import { createMetadata } from "@/lib/seo";
 import { attorneySchema, breadcrumbSchema } from "@/lib/schema";
+
+const managingPartnerSocials = {
+  linkedin: "https://www.linkedin.com/in/charles-nkwoka-069741a7",
+  facebook: "https://www.facebook.com/charleschukwumankwoka/",
+  instagram: "https://www.instagram.com/charlesnkwoka/",
+  tiktok: "https://www.tiktok.com/@charlesnkwoka",
+  youtube: "https://www.youtube.com/@charlesnkwoka"
+};
+
+const socialPlatforms = [
+  ["linkedin", "LinkedIn"],
+  ["facebook", "Facebook"],
+  ["instagram", "Instagram"],
+  ["tiktok", "TikTok"],
+  ["youtube", "YouTube"]
+] as const;
 
 type LawyerPageProps = {
   params: Promise<{ slug: string }>;
@@ -49,6 +66,9 @@ export default async function LawyerPage({ params }: LawyerPageProps) {
     notFound();
   }
 
+  const isManagingPartner = lawyer.slug === "charles-chukwuma-nkwoka";
+  const socials = isManagingPartner ? managingPartnerSocials : siteConfig.socials;
+  const socialAccountName = isManagingPartner ? "Charles Nkwoka" : siteConfig.name;
   const profileAreas = practiceAreas.filter((area) => lawyer.practiceAreas.includes(area.title));
 
   return (
@@ -154,6 +174,18 @@ export default async function LawyerPage({ params }: LawyerPageProps) {
             ) : null}
           </div>
           <aside className="space-y-5">
+            <nav aria-label={`${socialAccountName} social media`} className="rounded-lg border border-royalGold/16 bg-luxuryBlack p-6">
+              <h2 className="font-heading text-2xl font-semibold text-ivory">Follow {socialAccountName}</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {socialPlatforms.map(([platform, label]) => (
+                  <li key={platform}>
+                    <a href={socials[platform]} className="inline-block rounded-full border border-royalGold/22 px-3 py-2 text-sm font-semibold text-royalGold hover:border-royalGold hover:text-champagne">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             {(lawyer.credentials.length > 0 || lawyer.admissions.length > 0) && (
               <div className="rounded-lg border border-royalGold/16 bg-luxuryBlack p-6">
                 <GraduationCap className="text-royalGold" />
