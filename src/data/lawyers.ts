@@ -335,6 +335,53 @@ export const lawyers: Lawyer[] = [
     preservePortraitFraming: true,
     serveOriginalPortrait: true,
     office: { name: "Abuja Office", href: "/offices/abuja" }
+  },
+  {
+    slug: "boluwaji-odeniyi",
+    name: "Boluwaji Odeniyi",
+    position: "Associate",
+    credentials: [],
+    summary:
+      "Boluwaji Odeniyi is an Associate at Chaman Law Firm whose practice interests include corporate and commercial law, legal advisory and dispute resolution. She is particularly interested in how legal and financial considerations shape business decisions.",
+    biography: [
+      "Boluwaji Odeniyi takes a commercially minded approach to legal questions. Her interests include how businesses structure transactions, allocate risk and define what each party must deliver under a commercial agreement.",
+      "At the intersection of law, business and finance, she is interested in how regulatory requirements affect day-to-day operations and how well-drafted agreements can protect commercial interests. Her interest in dispute resolution extends to how businesses can assess their options when a contractual relationship breaks down."
+    ],
+    practiceAreas: ["Corporate & Commercial Law", "Litigation & Dispute Resolution"],
+    memberships: [],
+    admissions: [],
+    experience: [],
+    publications: [],
+    mediaFeatures: [],
+    awards: [],
+    philosophy: "",
+    image: "/images/lawyers/boluwaji-odeniyi.webp",
+    preservePortraitFraming: true
+  },
+  {
+    slug: "joshua-ogunronbi",
+    name: "Joshua Ogunronbi",
+    position: "Associate",
+    credentials: [],
+    summary:
+      "Joshua Ogunronbi, Esq. is an Associate at Chaman Law Firm focused on real estate transactions. His work covers property documentation, title verification, legal due diligence, conveyancing and title perfection.",
+    biography: [
+      "Joshua Ogunronbi, Esq. works on the legal steps that help clients make informed property decisions. His practice spans reviewing property documents, investigating title and identifying issues that can affect a purchase or transfer.",
+      "His work extends to conveyancing and title perfection, with attention to the documents and formalities needed to complete a transaction and protect the client's interest. He also has interests in corporate and commercial law, contract advisory and dispute resolution."
+    ],
+    practiceAreas: ["Property & Real Estate Law", "Corporate & Commercial Law", "Litigation & Dispute Resolution"],
+    memberships: [],
+    admissions: [],
+    experience: [
+      "Property documentation, title verification and legal due diligence",
+      "Conveyancing and title perfection"
+    ],
+    publications: [],
+    mediaFeatures: [],
+    awards: [],
+    philosophy: "",
+    image: "/images/lawyers/joshua-ogunronbi.webp",
+    preservePortraitFraming: true
   }
 ];
 
