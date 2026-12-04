@@ -382,6 +382,33 @@ export const lawyers: Lawyer[] = [
     philosophy: "",
     image: "/images/lawyers/joshua-ogunronbi.webp",
     preservePortraitFraming: true
+  },
+  {
+    slug: "susan-dorcas-ogundipe",
+    name: "Susan Dorcas Ogundipe",
+    position: "Legal Associate",
+    credentials: ["LL.B", "B.L"],
+    summary:
+      "Susan Dorcas Ogundipe, Esq. is a Legal Associate at Chaman Law Firm. She combines legal research, drafting and case analysis to help clients understand their options, assess risk and decide how to proceed with an advisory matter or dispute.",
+    biography: [
+      "Susan supports clients through legal advisory and dispute resolution. She reviews the facts and documents behind a matter, identifies the issues that require attention and prepares legal opinions that explain the available options in practical terms.",
+      "Her strengths in litigation, negotiation and mediation inform how she approaches disputes. She pays close attention to the client's objectives, the evidence available and the practical implications of pursuing a negotiated resolution or proceeding with litigation.",
+      "Susan earned her LL.B from Olabisi Onabanjo University and her Barrister-at-Law (B.L) qualification from the Nigerian Law School. Her practice interests include family law, intellectual property and ICT law, corporate and commercial law, and human rights. She is committed to ethical practice and continuing professional development."
+    ],
+    practiceAreas: ["Litigation & Dispute Resolution", "ADR / Mediation", "Family Law", "Corporate & Commercial Law"],
+    memberships: [],
+    admissions: [],
+    experience: [
+      "Legal research, case analysis and preparation of legal opinions",
+      "Legal drafting and client advisory",
+      "Litigation, negotiation, mediation and dispute resolution"
+    ],
+    publications: [],
+    mediaFeatures: [],
+    awards: [],
+    philosophy: "",
+    image: "/images/lawyers/susan-dorcas-ogundipe.webp",
+    preservePortraitFraming: true
   }
 ];
 
