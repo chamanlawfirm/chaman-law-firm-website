@@ -63,7 +63,7 @@ export default async function ContactPage() {
                 <p className="mt-3 text-sm text-ivory/70">{siteConfig.email}</p>
                 <p className="mt-1 text-sm text-ivory/70">{siteConfig.secondaryEmail}</p>
               </div>
-              <div className="rounded-lg border border-royalGold/18 bg-charcoal p-6">
+              <div id="offices" className="scroll-mt-28 rounded-lg border border-royalGold/18 bg-charcoal p-6">
                 <MapPin className="text-royalGold" />
                 <h2 className="mt-4 font-heading text-2xl font-semibold text-ivory">Offices</h2>
                 <div className="mt-4 space-y-4">

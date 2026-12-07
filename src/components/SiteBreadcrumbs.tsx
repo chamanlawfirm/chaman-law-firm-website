@@ -15,7 +15,9 @@ const labels: Record<string, string> = {
   downloads: "Downloads",
   lawyers: "Lawyers",
   media: "Media",
+  offices: "Offices",
   "practice-areas": "Practice Areas",
+  "property-lawyers": "Property Lawyers",
   "property-real-estate-law": "Property & Real Estate Law",
   "corporate-commercial-law": "Corporate & Commercial Law",
   "litigation-dispute-resolution": "Litigation & Dispute Resolution",
@@ -26,6 +28,11 @@ const labels: Record<string, string> = {
   team: "Team",
   tags: "Tags",
   "charles-chukwuma-nkwoka": "Charles Chukwuma Nkwoka"
+};
+
+const sectionLinks: Record<string, string> = {
+  "/offices": "/contact#offices",
+  "/property-lawyers": "/property-lawyers-nigeria"
 };
 
 function titleCase(segment: string) {
@@ -45,7 +52,7 @@ export function SiteBreadcrumbs() {
   const items = segments.map((segment, index) => {
     const href = `/${segments.slice(0, index + 1).join("/")}`;
     return {
-      href,
+      href: sectionLinks[href] ?? href,
       label: labels[segment] || titleCase(segment)
     };
   });
