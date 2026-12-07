@@ -1,0 +1,82 @@
+.root {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid #dce2eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-block: 1rem;
+  background: #f7f9fc;
+  color: #17233b;
+  font: 0.875rem/1.5 system-ui, sans-serif;
+  text-align: start;
+}
+
+.root .heading,
+.root .platform p {
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.root .actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #c8d1df;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.root .actions :is(a, button):hover,
+.root .actions button[aria-expanded="true"] {
+  background: #e6edf9;
+  border-color: #7f9bc3;
+}
+
+.root :is(a, button, input):focus-visible {
+  outline: 2px solid #1559a0;
+  outline-offset: 2px;
+}
+
+.linkedin { color: #0a66c2; }
+.facebook { color: #0866ff; }
+.instagram { color: #c32864; }
+.youtube { color: #e00000; }
+.tiktok { color: #101014; }
+
+.platform:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid #dce2eb;
+  padding-top: 0.65rem;
+}
+
+.status:empty {
+  position: absolute;
+}
+
+.link {
+  width: 100%;
+  border: 1px solid #c8d1df;
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
