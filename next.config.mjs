@@ -708,6 +708,10 @@ const nextConfig = {
   async redirects() {
     return [
       ...sprint12fLegacyRedirects,
+      { source: "/offices", destination: "/contact#offices", permanent: true },
+      { source: "/offices/abuja-fct", destination: "/offices/abuja", permanent: true },
+      { source: "/property-lawyers", destination: "/property-lawyers-nigeria", permanent: true },
+      { source: "/team/managing-partner", destination: "/lawyers/charles-chukwuma-nkwoka", permanent: true },
       {
         source: "/offices/abuja-wuse-zone-1",
         destination: "/offices/abuja",
@@ -970,7 +974,7 @@ const nextConfig = {
       {
         source: "/blog",
         destination: "/resources/blog",
-        permanent: false
+        permanent: true
       },
       {
         source: "/category/:path*",
