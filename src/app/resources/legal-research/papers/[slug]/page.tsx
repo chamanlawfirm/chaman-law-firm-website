@@ -1,3 +1,4 @@
+import { SharePage } from "@/components/SharePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -77,6 +78,7 @@ export default async function Paper({ params }: Props) {
         encoding: { "@type": "MediaObject", contentUrl: resolveCanonicalUrl(pdfPath(paper.slug)), encodingFormat: "application/pdf" },
       }} />
       <article id="research-paper" className={`${styles.article} ${styles.section}`}>
+        <SharePage title={paper.title} path={path} label="Share this research paper" />
         <p>{paper.authors.map((item, index) => <span key={item.slug}>{index > 0 && ", "}<Link href={`${researchPath}/authors/${item.slug}`}>{item.name}</Link></span>)}</p>
         {paper.affiliation && <p>{paper.affiliation}</p>}
         <p>{paper.researchId} · Published <time dateTime={paper.publishedAt}>{researchDate(paper.publishedAt)}</time>

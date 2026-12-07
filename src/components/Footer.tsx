@@ -1,3 +1,4 @@
+import { SharePage } from "@/components/SharePage";
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -54,6 +55,9 @@ const footerColumns = [
 export function Footer() {
   return (
     <footer className="border-t border-royalGold/20 bg-charcoal">
+      <div className="mx-auto max-w-7xl px-4 empty:hidden sm:px-6 lg:px-8">
+        <SharePage hiddenPaths={["/studio", "/payments"]} inlineSections={["/resources/blog", "/resources/legal-news", "/resources/court-updates", "/resources/videos", "/resources/podcasts", "/resources/legal-research/papers"]} />
+      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_2fr] lg:px-8">
         <div className="space-y-6">
           <Logo />
