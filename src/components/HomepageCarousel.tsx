@@ -12,7 +12,7 @@ export function HomepageCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [explicitPlay, setExplicitPlay] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [loaded, setLoaded] = useState<number[]>([0]);
   useEffect(() => {
@@ -23,31 +23,30 @@ export function HomepageCarousel() {
     return () => media.removeEventListener("change", sync);
   }, []);
   useEffect(() => {
-    if (paused || hovered || focused || !motionAllowed) return;
+    if (paused || (!explicitPlay && (hovered || !motionAllowed))) return;
     const timer = window.setTimeout(() => setActive(i => (i + 1) % slides.length), 7000);
     return () => window.clearTimeout(timer);
-  }, [active, paused, hovered, focused, motionAllowed]);
+  }, [active, paused, hovered, explicitPlay, motionAllowed]);
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaded(old => Array.from(new Set([...old, active, (active + 1) % slides.length]))), 1200);
     return () => window.clearTimeout(timer);
   }, [active]);
-  const select = (i: number) => { setPaused(true); setActive((i + slides.length) % slides.length); };
+  const select = (i: number) => { setPaused(true); setExplicitPlay(false); setActive((i + slides.length) % slides.length); };
   return (
     <div className="relative w-full lg:order-2" role="region" aria-roledescription="carousel" aria-label="Chaman Law Firm team photographs"
-      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
-      <div className="relative aspect-video overflow-hidden bg-luxuryBlack">
+      onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }} onPointerLeave={() => setHovered(false)}>
+      <div className="relative aspect-video w-full min-h-[180px] overflow-hidden bg-luxuryBlack">
         {slides.map((slide, i) => (loaded.includes(i) || active === i) && (
           <div key={slide.src} aria-hidden={active !== i} className={"absolute inset-0 motion-safe:transition-opacity motion-safe:duration-700 " + (active === i ? "opacity-100" : "opacity-0 pointer-events-none")}>
             <Image src={slide.src} alt={slide.alt} fill priority={i === 0} loading={i === 0 ? undefined : "eager"} sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" />
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-center gap-3 py-3 text-ivory">
+      <div className="flex flex-wrap items-center justify-center gap-2 py-3 text-ivory">
         <button type="button" onClick={() => select(active - 1)} aria-label="Previous photograph" className="rounded-full border border-royalGold/40 px-3 py-1">‹</button>
         {slides.map((_, i) => <button key={i} type="button" onClick={() => select(i)} aria-label={`Show photograph ${i + 1}`} aria-current={active === i ? "true" : undefined} className={"rounded-full border border-royalGold px-3 py-1 text-xs " + (active === i ? "bg-royalGold text-luxuryBlack" : "text-ivory")}>{i + 1}</button>)}
         <button type="button" onClick={() => select(active + 1)} aria-label="Next photograph" className="rounded-full border border-royalGold/40 px-3 py-1">›</button>
-        <button type="button" onClick={() => {setPaused(!paused);}} disabled={!motionAllowed} className="rounded-full border border-royalGold/40 px-3 py-1 text-xs">{paused ? "Play" : "Pause"}</button>
+        <button type="button" onClick={() => { if (paused || (!motionAllowed && !explicitPlay)) { setPaused(false); setExplicitPlay(true); } else { setPaused(true); setExplicitPlay(false); } }} className="rounded-full border border-royalGold/40 px-3 py-1 text-xs">{paused || (!motionAllowed && !explicitPlay) ? "Play" : "Pause"}</button>
       </div>
     </div>
   );
