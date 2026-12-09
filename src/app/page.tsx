@@ -36,6 +36,7 @@ export const metadata: Metadata = createMetadata({
   title: "Law Firm in Lagos, Nigeria | Chaman Law Firm",
   description:
     "Chaman Law Firm is a law firm in Ikeja, Lagos, advising on property and real estate law, corporate transactions, litigation, debt recovery, probate, family law and legal matters across Nigeria.",
+  image: "https://cdn.sanity.io/images/eeuefmhu/production/0c4c13e4f91dc2199ca2e839baa02750d55c8131-1536x864.webp?w=1200&fm=jpg&q=85",
   path: "/"
 });
 
@@ -61,21 +62,21 @@ export default async function HomePage() {
           faqSchema(globalFaqs)
         ]}
       />
-      <section className="relative min-h-[84svh] overflow-hidden bg-luxuryBlack">
-        <Image
-          src="/images/firm/firm-team.jpg"
-          alt="Chaman Law Firm legal team"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-38"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-luxuryBlack via-luxuryBlack/82 to-luxuryBlack/25" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-luxuryBlack to-transparent" />
-        <div className="relative mx-auto flex min-h-[84svh] max-w-7xl flex-col justify-center px-4 pb-14 pt-24 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-luxuryBlack lg:grid lg:min-h-[76svh] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center">
+        <div className="relative aspect-video w-full lg:order-2">
+          <Image
+            src="https://cdn.sanity.io/images/eeuefmhu/production/0c4c13e4f91dc2199ca2e839baa02750d55c8131-1536x864.webp"
+            alt="Chaman Law Firm legal team in barristers’ attire"
+            fill
+            priority
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-contain"
+          />
+        </div>
+        <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-12 pt-8 sm:px-6 lg:order-1 lg:px-10 lg:py-16">
           <div className="max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-royalGold">{home.hero.eyebrow}</p>
-            <h1 className="mt-5 font-heading text-5xl font-bold leading-tight text-ivory sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 font-heading text-4xl font-bold leading-tight text-ivory sm:text-5xl lg:text-5xl">
               {home.hero.title}
             </h1>
             <p className="mt-6 max-w-3xl font-display text-2xl leading-9 text-champagne">{home.hero.tagline}</p>
