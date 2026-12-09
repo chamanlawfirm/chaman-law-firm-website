@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HomepageCarousel } from "@/components/HomepageCarousel";
 import { ConsultationCTA } from "@/components/ConsultationCTA";
 import { JsonLd } from "@/components/JsonLd";
 import { PracticeAreaCard } from "@/components/PracticeAreaCard";
@@ -63,16 +64,7 @@ export default async function HomePage() {
         ]}
       />
       <section className="relative overflow-hidden bg-luxuryBlack lg:grid lg:min-h-[76svh] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center">
-        <div className="relative aspect-video w-full lg:order-2">
-          <Image
-            src="https://cdn.sanity.io/images/eeuefmhu/production/0c4c13e4f91dc2199ca2e839baa02750d55c8131-1536x864.webp"
-            alt="Chaman Law Firm legal team in barristers’ attire"
-            fill
-            priority
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-contain"
-          />
-        </div>
+        <HomepageCarousel />
         <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-12 pt-8 sm:px-6 lg:order-1 lg:px-10 lg:py-16">
           <div className="max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-royalGold">{home.hero.eyebrow}</p>
