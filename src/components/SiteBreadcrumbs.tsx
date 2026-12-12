@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { researchPath } from "@/data/research";
 
 const labels: Record<string, string> = {
   about: "About",
@@ -45,6 +46,11 @@ export function SiteBreadcrumbs() {
   const pathname = usePathname();
 
   if (pathname === "/" || pathname.startsWith("/studio") || pathname.startsWith("/api")) {
+    return null;
+  }
+
+  // Legal research pages render their own breadcrumbs with valid parent links.
+  if (pathname === researchPath || pathname.startsWith(`${researchPath}/`)) {
     return null;
   }
 
