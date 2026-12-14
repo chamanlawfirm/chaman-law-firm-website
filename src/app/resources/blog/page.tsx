@@ -20,6 +20,168 @@ export const metadata: Metadata = createMetadata({
   path: "/resources/blog"
 });
 
+const legalGuideCollections = [
+  {
+    name: "Property, land and tenancy",
+    links: [
+      {
+        href: "/resources/blog/how-does-the-land-use-act-affect-land-title",
+        title: "How the Land Use Act affects land title"
+      },
+      {
+        href: "/resources/blog/how-to-apply-for-certificate-of-occupancy-in-nigeria",
+        title: "How to apply for certificate of occupancy in Nigeria"
+      },
+      {
+        href: "/resources/blog/how-to-fix-mistakes-in-your-property-documents",
+        title: "How to fix mistakes in your property documents"
+      },
+      {
+        href: "/resources/blog/invest-in-land-banking-or-developed-estates",
+        title: "Invest in land banking or developed estates"
+      },
+      {
+        href: "/resources/blog/land-registration-system-in-nigeria",
+        title: "Land registration system in Nigeria"
+      },
+      {
+        href: "/resources/blog/land-use-act-1978",
+        title: "Land use act 1978"
+      },
+      {
+        href: "/resources/blog/laspppa-what-it-is-and-why-it-matters-in-lagos",
+        title: "Lagos planning approvals and LASPPPA"
+      },
+      {
+        href: "/resources/blog/legalimplicationsof-co-ownership-of-property",
+        title: "Legal implications of co-owning property"
+      },
+      {
+        href: "/resources/blog/legal-processes-of-transferring-property",
+        title: "Legal processes of transferring property"
+      },
+      {
+        href: "/resources/blog/powerful-steps-land-surveyors-contribute",
+        title: "Powerful steps land surveyors contribute"
+      },
+      {
+        href: "/resources/blog/proven-steps-on-land-allocation-and-ownership",
+        title: "Proven steps on land allocation and ownership"
+      },
+      {
+        href: "/resources/blog/recovery-of-premises",
+        title: "Recovery of premises"
+      },
+      {
+        href: "/resources/blog/roles-of-a-property-lawyer-in-real-estate",
+        title: "Roles of a property lawyer in real estate"
+      },
+      {
+        href: "/resources/blog/sharing-of-property-after-divorce-in-nigeria",
+        title: "Sharing of property after divorce in Nigeria"
+      },
+      {
+        href: "/resources/blog/strategies-to-handle-a-bad-tenant-legally",
+        title: "Strategies to handle a bad tenant legally"
+      },
+      {
+        href: "/resources/blog/the-basics-of-statutory-right-of-occupancy",
+        title: "Statutory rights of occupancy"
+      },
+      {
+        href: "/resources/blog/what-are-the-requirements-for-compulsory-acquisition-of-land-in-nigeria",
+        title: "Requirements for compulsory land acquisition"
+      }
+    ]
+  },
+  {
+    name: "Family, estates and probate",
+    links: [
+      {
+        href: "/resources/blog/breach-of-promise-to-marriage-in-nigeria",
+        title: "Breach of a promise to marry"
+      },
+      {
+        href: "/resources/blog/complete-guide-to-probate-registry-in-lagos",
+        title: "Complete guide to probate registry in Lagos"
+      },
+      {
+        href: "/resources/blog/defenses-and-bars-to-a-petition-for-divorce-2",
+        title: "Defences and bars to a divorce petition"
+      },
+      {
+        href: "/resources/blog/legal-bonds-of-marriage-in-nigeria",
+        title: "Legal bonds of marriage in Nigeria"
+      },
+      {
+        href: "/resources/blog/mechanisms-for-the-childs-rights-act",
+        title: "Mechanisms for the childs rights act"
+      },
+      {
+        href: "/resources/blog/when-a-loved-one-dies-without-a-will",
+        title: "What happens when a loved one dies intestate"
+      }
+    ]
+  },
+  {
+    name: "Business, disputes and documentation",
+    links: [
+      {
+        href: "/corporate-cac-legal-services-nigeria",
+        title: "Corporate and CAC services in Nigeria"
+      },
+      {
+        href: "/diaspora-legal-services-nigeria",
+        title: "Legal services for Nigerians abroad"
+      },
+      {
+        href: "/legal-consultation-lagos",
+        title: "Legal consultations in Lagos"
+      },
+      {
+        href: "/notary-apostille-document-legalisation-nigeria",
+        title: "Notary and document legalisation services"
+      },
+      {
+        href: "/resources/blog/abandonment-and-withdrew-of-court-action",
+        title: "Withdrawal and abandonment of court actions"
+      },
+      {
+        href: "/resources/blog/effects-of-exchange-of-contract",
+        title: "Effects of exchange of contract"
+      },
+      {
+        href: "/resources/blog/enhancing-nigerian-immigration-security",
+        title: "Enhancing nigerian immigration security"
+      },
+      {
+        href: "/resources/blog/how-to-notarize-a-document-in-nigeria",
+        title: "How to notarize a document in Nigeria"
+      },
+      {
+        href: "/resources/blog/how-to-review-personal-guarantees-in-a-business-loan",
+        title: "How to review personal guarantees in a business loan"
+      },
+      {
+        href: "/resources/blog/legal-pitfalls-in-debt-recovery",
+        title: "Legal pitfalls in debt recovery"
+      },
+      {
+        href: "/resources/blog/real-estate-taxes-in-nigeria-transactions",
+        title: "Real estate taxes in Nigeria transactions"
+      },
+      {
+        href: "/resources/blog/the-overall-list-of-federal-laws-in-nigeria",
+        title: "Federal laws in Nigeria"
+      },
+      {
+        href: "/resources/blog/what-is-the-process-of-obtaining-a-c-of-o",
+        title: "What is the process of obtaining a c of o"
+      }
+    ]
+  }
+];
+
 type PageProps = {
   searchParams: Promise<{ page?: string; search?: string; category?: string }>;
 };
@@ -100,6 +262,29 @@ export default async function LegalBlogPage({ searchParams }: PageProps) {
                   View practice area <ArrowRight size={15} />
                 </Link>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="bg-luxuryBlack py-16" aria-labelledby="legal-guides-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="legal-guides-heading" className="font-heading text-3xl font-semibold text-ivory">
+            Legal guides by topic
+          </h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {legalGuideCollections.map(({ name, links }) => (
+              <div key={name}>
+                <h3 className="font-heading text-xl font-semibold text-ivory">{name}</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed">
+                  {links.map(({ href, title }) => (
+                    <li key={href}>
+                      <Link href={href} className="text-royalGold underline underline-offset-4 hover:text-champagne">
+                        {title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
