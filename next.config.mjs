@@ -708,6 +708,9 @@ const nextConfig = {
   async redirects() {
     return [
       ...sprint12fLegacyRedirects,
+      { source: "/resources/legal-research/authors", destination: "/resources/legal-research#authors", permanent: true },
+      { source: "/resources/legal-research/categories", destination: "/resources/legal-research#disciplines", permanent: true },
+      { source: "/resources/legal-research/papers", destination: "/resources/legal-research#library", permanent: true },
       { source: "/offices", destination: "/contact#offices", permanent: true },
       { source: "/offices/abuja-fct", destination: "/offices/abuja", permanent: true },
       { source: "/property-lawyers", destination: "/property-lawyers-nigeria", permanent: true },
