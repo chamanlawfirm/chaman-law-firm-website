@@ -85,6 +85,14 @@ export default async function PracticeAreaPage({ params }: PracticeAreaPageProps
         image="/images/firm/firm-office-team.jpg"
         cta={{ label: consultationLabel, href: "/consultation" }}
       />
+      {area.slug === "debt-recovery" && (
+        <section className="border-y border-royalGold/20 bg-charcoal py-7 text-ivory">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-heading text-xl">Commercial collections and receivables</h2>
+            <p className="mt-2">For unpaid invoices and receivables portfolios, <a className="font-semibold text-royalGold underline underline-offset-4" href="https://chamandebtrecovery.com/services/commercial-debt-recovery">explore Chaman Debt Recovery’s commercial collection services</a>.</p>
+          </div>
+        </section>
+      )}
       {area.slug === "property-real-estate-law" && (
         <section className="border-y border-royalGold/20 bg-charcoal py-7 text-ivory">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
